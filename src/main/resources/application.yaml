@@ -1,0 +1,52 @@
+binlog:
+  listener:
+    enabled: true
+
+server:
+  tomcat:
+    threads:
+      max: 500
+
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/test?useSSL=false&allowPublicKeyRetrieval=true&useUnicode=true&characterEncoding=UTF-8
+    username: vincent
+    password: 1q2w3e4R
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    database-platform: org.hibernate.dialect.MySQLDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: cache-sync-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+  main:
+    banner-mode: off
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password:
+      timeout: 10000
+
+logging:
+  level:
+    com:
+      zaxxer: error
+    org:
+      apache: error
+      hibernate: error
+      springframework: error
